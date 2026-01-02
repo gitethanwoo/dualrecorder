@@ -7,8 +7,13 @@ final class RegionSelectorWindow: NSWindow {
   private var selectionView: RegionSelectionNSView?
 
   init() {
-    /// Get the main screen bounds
-    let screenFrame = NSScreen.main?.frame ?? NSRect(x: 0, y: 0, width: 1920, height: 1080)
+    /// Get the combined bounds of all screens
+    let allScreensFrame = NSScreen.screens.reduce(NSRect.zero) { result, screen in
+      result.union(screen.frame)
+    }
+    let screenFrame = allScreensFrame.isEmpty
+      ? NSRect(x: 0, y: 0, width: 1920, height: 1080)
+      : allScreensFrame
 
     super.init(
       contentRect: screenFrame,
@@ -32,7 +37,7 @@ final class RegionSelectorWindow: NSWindow {
     selectionView = view
     contentView = view
 
-    Log.info("RegionSelectorWindow created with frame: \(screenFrame)", category: Log.ui)
+    Log.info("RegionSelectorWindow created with frame: \(screenFrame) (spans \(NSScreen.screens.count) screens)", category: Log.ui)
   }
 
   override var canBecomeKey: Bool { true }
@@ -46,21 +51,19 @@ final class RegionSelectorWindow: NSWindow {
   }
 
   private func handleSelection(_ rect: CGRect) {
-    Log.info("Region selected: \(rect)", category: Log.ui)
+    Log.info("Region selected (view coords): \(rect)", category: Log.ui)
 
-    /// Convert from view coordinates to screen coordinates
-    /// The rect is in view coordinates (origin bottom-left)
-    /// ScreenCaptureKit expects screen coordinates
+    /// Convert from view coordinates to ScreenCaptureKit coordinates
+    /// View: origin at bottom-left, Y up
+    /// ScreenCaptureKit: origin at top-left of primary display, Y down
 
-    guard let screen = NSScreen.main else {
-      Log.error("No main screen found", category: Log.ui)
-      return
-    }
+    /// Get the total screen space height for Y-flip
+    let allScreensFrame = NSScreen.screens.reduce(NSRect.zero) { $0.union($1.frame) }
 
-    /// Convert to screen coordinates (flip Y axis)
+    /// Convert to screen coordinates (flip Y axis relative to total screen space)
     let screenRect = CGRect(
       x: rect.origin.x,
-      y: screen.frame.height - rect.origin.y - rect.height,
+      y: allScreensFrame.maxY - rect.origin.y - rect.height,
       width: rect.width,
       height: rect.height
     )
