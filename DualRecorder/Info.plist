@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key>
+    <string>DualRecorder</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.dualrecorder.app</string>
+    <key>CFBundleVersion</key>
+    <string>1.0</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleExecutable</key>
+    <string>DualRecorder</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>14.0</string>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>NSCameraUsageDescription</key>
+    <string>DualRecorder needs camera access to record video from your camera.</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>DualRecorder needs microphone access to record audio.</string>
+    <key>NSScreenCaptureUsageDescription</key>
+    <string>DualRecorder needs screen recording permission to capture your screen.</string>
+</dict>
+</plist>
